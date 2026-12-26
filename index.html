@@ -31,12 +31,15 @@ section{margin-top:54px}h2{font-size:30px;margin:0 0 6px}.sub{color:var(--muted)
 video{width:100%;max-height:420px;background:#000;border-radius:14px}.mic{width:92px;height:92px;border-radius:50%;font-size:38px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f2937;border:1px solid var(--line);padding:12px 18px;border-radius:12px;display:none;max-width:92vw;z-index:50}
 .note{border:1px dashed var(--gold);color:#fde68a;border-radius:14px;padding:14px;background:rgba(245,197,66,.06);line-height:1.5}
+.admin-table{width:100%;border-collapse:collapse;font-size:14px}.admin-table th,.admin-table td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}.admin-table th{color:var(--muted)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#0d0d24}.toggle small{color:var(--muted);display:block;margin-top:3px}
+.switch{position:relative;width:54px;height:30px;flex:0 0 auto}.switch input{opacity:0;width:0;height:0;margin:0}.slider{position:absolute;inset:0;background:#33335f;border-radius:999px;transition:.2s}.slider:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.switch input:checked+.slider{background:linear-gradient(90deg,var(--violet),var(--cyan))}.switch input:checked+.slider:before{transform:translateX(24px)}
 footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:26px}
 </style></head>
 <body>
 <header><div class="nav">
 <a class="logo" href="#top">VIDALIO <span>AI</span></a>
-<nav><a href="#dashboard">Dashboard</a><a href="#agents">Agents</a><a href="#editor">Video Editor</a><a href="#scheduler">Scheduler</a><a href="#voice">Voice</a><a href="#earnings">Earnings</a><a href="#pricing">Pricing</a></nav>
+<nav><a href="#dashboard">Dashboard</a><a href="#agents">Agents</a><a href="#editor">Video Editor</a><a href="#scheduler">Scheduler</a><a href="#voice">Voice</a><a href="#earnings">Earnings</a><a href="#pricing">Pricing</a><a href="#admin">Admin</a></nav>
 <div class="spacer"></div><span class="pill" id="userPill">Guest</span>
 <button class="ghost small" id="authBtn" onclick="document.getElementById('login').scrollIntoView({behavior:'smooth'})">Login</button>
 </div></header>
@@ -114,6 +117,34 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <div class="note" style="margin-top:16px">📌 <b>Please note:</b> Using the app alone does not generate income. Revenue is generated when users <b>view advertisements</b> or purchase a <b>Pro subscription</b>. The revenue pool is then distributed among creators based on their usage and views. This is currently a demo interface — real advertising, payments, and payouts will be enabled after approval and integration. Earnings are not guaranteed.</div>
 </section>
 
+
+<section id="admin"><h2>Owner / Admin Panel 👑</h2><p class="sub">Owner control center for Vidalio AI. Only the owner should access this area.</p>
+<div class="note" style="margin-bottom:16px">🔐 <b>Owner login:</b> Use your owner account to manage Vidalio AI. This panel is currently a <b>demo</b> until the backend is live on Render. Real control of the website code and settings is through your <b>GitHub owner account</b> (organization: vidalio-ai).</div>
+<div class="stats">
+<div class="card stat"><b>1,248</b><span>Total users (demo)</span></div>
+<div class="card stat"><b>1,102</b><span>Free users (demo)</span></div>
+<div class="card stat"><b>146</b><span>Premium users (demo)</span></div>
+<div class="card stat"><b>Rs 84,500</b><span>Total revenue (demo)</span></div>
+<div class="card stat"><b>Rs 21,300</b><span>Ad revenue (demo)</span></div>
+<div class="card stat"><b>Rs 6,400</b><span>Payouts pending (demo)</span></div>
+<div class="card stat"><b>38,900</b><span>Credits issued (demo)</span></div>
+</div>
+<div class="two" style="margin-top:16px">
+<div class="card"><h3>⚙️ Owner Settings</h3>
+<div class="toggle"><div><b>Advertisements</b><small>Show ads to free users</small></div><label class="switch"><input type="checkbox" id="setAds" onchange="adminSetting('Advertisements',this.checked)"><span class="slider"></span></label></div>
+<div class="toggle"><div><b>Premium subscriptions</b><small>Allow users to buy Pro plans</small></div><label class="switch"><input type="checkbox" id="setPremium" onchange="adminSetting('Premium subscriptions',this.checked)"><span class="slider"></span></label></div>
+<div class="toggle"><div><b>Maintenance mode</b><small>Temporarily pause the platform for users</small></div><label class="switch"><input type="checkbox" id="setMaintenance" onchange="adminSetting('Maintenance mode',this.checked)"><span class="slider"></span></label></div>
+<p><small style="color:var(--muted)">Demo toggles only — they save in this browser and do not change the live platform yet.</small></p></div>
+<div class="card"><h3>👥 User Management (Demo)</h3>
+<div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>User</th><th>Plan</th><th>Credits</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>Demo Creator</td><td>Premium</td><td>420</td><td><span class="badge done">Active</span></td><td><button class="small ghost" onclick="adminUserAction('Demo Creator')">Manage</button></td></tr>
+<tr><td>Free User</td><td>Free</td><td>35</td><td><span class="badge done">Active</span></td><td><button class="small ghost" onclick="adminUserAction('Free User')">Manage</button></td></tr>
+<tr><td>New Creator</td><td>Free</td><td>20</td><td><span class="badge scheduled">Pending payout</span></td><td><button class="small ghost" onclick="adminUserAction('New Creator')">Manage</button></td></tr>
+</tbody></table></div>
+<p><small style="color:var(--muted)">Real user management will work after the backend and database are live on Render.</small></p></div>
+</div></section>
+
 <section id="pricing"><h2>Pricing</h2><p class="sub">This is a demo checkout — no real payment is processed yet. Stripe integration is planned for Phase 4.</p>
 <div class="grid" id="planGrid"></div></section>
 
@@ -179,5 +210,9 @@ function watchAd(){toast('Playing demo ad... 📺');setTimeout(()=>{credits+=5;p
 function addPool(){pool+=700;wallet+=70;renderEarnings();toast('1 Pro user added to the revenue pool 👑')}
 function requestPayout(){if(wallet<1000)return toast('A minimum balance of Rs 1,000 is required for payout; your current balance is Rs '+wallet);toast('Demo payout request submitted ✅')}
 renderEarnings();
+function adminSetting(name,on){localStorage.setItem('vidalio_admin_'+name,on?'1':'0');toast(name+' '+(on?'enabled':'disabled')+' (demo setting)')}
+function adminUserAction(name){toast('Demo only: user management for '+name+' will work after the backend is live')}
+function loadAdminSettings(){const map={setAds:'Advertisements',setPremium:'Premium subscriptions',setMaintenance:'Maintenance mode'};Object.keys(map).forEach(id=>{const v=localStorage.getItem('vidalio_admin_'+map[id]);$(id).checked=v===null?(id!=='setMaintenance'):v==='1'})}
+loadAdminSettings();
 loadAgents();loadPlans();refresh();
 </script></body></html>
