@@ -36,7 +36,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <body>
 <header><div class="nav">
 <a class="logo" href="#top">VIDALIO <span>AI</span></a>
-<nav><a href="#dashboard">Dashboard</a><a href="#agents">Agents</a><a href="#editor">Video Editor</a><a href="#scheduler">Scheduler</a><a href="#voice">Voice</a><a href="#pricing">Pricing</a></nav>
+<nav><a href="#dashboard">Dashboard</a><a href="#agents">Agents</a><a href="#editor">Video Editor</a><a href="#scheduler">Scheduler</a><a href="#voice">Voice</a><a href="#earnings">Earnings</a><a href="#pricing">Pricing</a></nav>
 <div class="spacer"></div><span class="pill" id="userPill">Guest</span>
 <button class="ghost small" id="authBtn" onclick="document.getElementById('login').scrollIntoView({behavior:'smooth'})">Login</button>
 </div></header>
@@ -103,6 +103,17 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <button onclick="sendVoice(document.getElementById('voiceText').value)">Send</button>
 </div></div></section>
 
+
+<section id="earnings"><h2>Usage &amp; Earnings 💰</h2><p class="sub">Jitna app use hoga, utna revenue pool barhega — lekin paisa sirf use se nahi banta. Revenue <b>ads aur Pro subscriptions</b> se aata hai, phir us pool ka hissa creators ko milta hai.</p>
+<div class="grid">
+<div class="card"><div class="icon">🪙</div><h3>Usage Credits</h3><div class="price" id="creditBal">20</div><p>Har video/render par credits use honge.</p><button onclick="useCredit()">Use 1 Credit</button></div>
+<div class="card"><div class="icon">📺</div><h3>Watch Ad, Earn Credits</h3><div class="price">+5</div><p>Free user ad dekhe, credits milein, app ko ad revenue mile.</p><button onclick="watchAd()">Watch Ad (Demo)</button></div>
+<div class="card"><div class="icon">👑</div><h3>Pro Revenue Pool</h3><div class="price" id="poolBal">Rs 0</div><p>Pro subscriptions ka hissa creator pool mein jayega.</p><button onclick="addPool()">Demo: Add 1 Pro User</button></div>
+<div class="card"><div class="icon">👛</div><h3>Creator Wallet</h3><div class="price" id="walletBal">Rs 0</div><p>Tumhara revenue share yahan jama hoga.</p><p><b>Payout threshold: Rs 1,000</b><br><small>Threshold pura ho to bank/mobile wallet payout (real system baad mein).</small></p><button onclick="requestPayout()">Request Payout</button></div>
+</div>
+<div class="note" style="margin-top:16px">📌 <b>Sach note:</b> Sirf app use karne se paisa nahi banta. Paisa tab banta hai jab log <b>ads dekhen</b> ya <b>Pro subscription</b> lein. Phir revenue pool creators mein unke usage/views ke hisab se bantta hai. Ye abhi demo UI hai — real ads, payment aur payout approval ke baad lagenge. Kamai ki koi guarantee nahi.</div>
+</section>
+
 <section id="pricing"><h2>Pricing</h2><p class="sub">Demo checkout hai — abhi koi real payment nahi hoti. Stripe Phase 4 mein lagega.</p>
 <div class="grid" id="planGrid"></div></section>
 
@@ -160,5 +171,13 @@ async function sendVoice(text){text=(text||'').trim();if(!text)return toast('Com
 try{const r=await api('/api/voice/command',{method:'POST',body:JSON.stringify({text})});$('voiceStatus').textContent=r.reply;speak(r.reply);toast(r.reply);refresh()}catch(e){toast(e.message)}}
 function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('voiceStatus').textContent='Is browser mein speech recognition nahi hai — neeche likh kar command do.';return}
 const rec=new SR();rec.lang='en-US';$('voiceStatus').textContent='Sun raha hoon... bolo 🎙️';rec.onresult=e=>sendVoice(e.results[0][0].transcript);rec.onerror=()=>{$('voiceStatus').textContent='Awaz samajh nahi ayi, dobara try karo ya likho.'};rec.start()}
+
+let credits=+localStorage.getItem('vidalio_credits')||20,pool=+localStorage.getItem('vidalio_pool')||0,wallet=+localStorage.getItem('vidalio_wallet')||0;
+function renderEarnings(){$('creditBal').textContent=credits;$('poolBal').textContent='Rs '+pool.toLocaleString();$('walletBal').textContent='Rs '+wallet.toLocaleString();localStorage.setItem('vidalio_credits',credits);localStorage.setItem('vidalio_pool',pool);localStorage.setItem('vidalio_wallet',wallet)}
+function useCredit(){if(credits<1)return toast('Credits khatam — ad dekho ya Pro lo');credits--;wallet+=2;renderEarnings();toast('1 credit use hua, wallet mein demo share add hua')}
+function watchAd(){toast('Demo ad chal raha hai... 📺');setTimeout(()=>{credits+=5;pool+=10;wallet+=3;renderEarnings();toast('Ad complete: +5 credits ✅')},1500)}
+function addPool(){pool+=700;wallet+=70;renderEarnings();toast('1 Pro user pool mein add ho gaya 👑')}
+function requestPayout(){if(wallet<1000)return toast('Payout ke liye Rs 1,000 chahiye, abhi Rs '+wallet+' hain');toast('Payout request demo mein submit ho gayi ✅')}
+renderEarnings();
 loadAgents();loadPlans();refresh();
 </script></body></html>
