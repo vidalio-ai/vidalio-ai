@@ -10,5 +10,5 @@ services:
     envVars:
       - key: PORT
         value: "10000"
-      - key: NEXORA_DB
-        value: /tmp/nexora.db
+      - key: VIDALIO_DB
+        value: /tmp/vidalio.db

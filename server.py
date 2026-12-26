@@ -19,7 +19,7 @@ from urllib.parse import urlparse
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = BASE
-DB_PATH = os.environ.get("VIDALIO_DB", os.path.normpath(os.path.join(BASE, "..", "database", "nexora.db")))
+DB_PATH = os.environ.get("VIDALIO_DB", os.path.normpath(os.path.join(BASE, "..", "database", "vidalio.db")))
 PORT = int(os.environ.get("PORT", "8765"))
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
