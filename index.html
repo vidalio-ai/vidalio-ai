@@ -104,14 +104,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 </div></div></section>
 
 
-<section id="earnings"><h2>Usage &amp; Earnings 💰</h2><p class="sub">Jitna app use hoga, utna revenue pool barhega — lekin paisa sirf use se nahi banta. Revenue <b>ads aur Pro subscriptions</b> se aata hai, phir us pool ka hissa creators ko milta hai.</p>
+<section id="earnings"><h2>Usage &amp; Earnings 💰</h2><p class="sub">As activity grows, so does the revenue pool — but usage alone does not generate income. Revenue comes from <b>advertising and Pro subscriptions</b>, and a share of that pool is distributed to creators.</p>
 <div class="grid">
-<div class="card"><div class="icon">🪙</div><h3>Usage Credits</h3><div class="price" id="creditBal">20</div><p>Har video/render par credits use honge.</p><button onclick="useCredit()">Use 1 Credit</button></div>
-<div class="card"><div class="icon">📺</div><h3>Watch Ad, Earn Credits</h3><div class="price">+5</div><p>Free user ad dekhe, credits milein, app ko ad revenue mile.</p><button onclick="watchAd()">Watch Ad (Demo)</button></div>
-<div class="card"><div class="icon">👑</div><h3>Pro Revenue Pool</h3><div class="price" id="poolBal">Rs 0</div><p>Pro subscriptions ka hissa creator pool mein jayega.</p><button onclick="addPool()">Demo: Add 1 Pro User</button></div>
-<div class="card"><div class="icon">👛</div><h3>Creator Wallet</h3><div class="price" id="walletBal">Rs 0</div><p>Tumhara revenue share yahan jama hoga.</p><p><b>Payout threshold: Rs 1,000</b><br><small>Threshold pura ho to bank/mobile wallet payout (real system baad mein).</small></p><button onclick="requestPayout()">Request Payout</button></div>
+<div class="card"><div class="icon">🪙</div><h3>Usage Credits</h3><div class="price" id="creditBal">20</div><p>Credits are used for each video render.</p><button onclick="useCredit()">Use 1 Credit</button></div>
+<div class="card"><div class="icon">📺</div><h3>Watch Ad, Earn Credits</h3><div class="price">+5</div><p>Free users watch ads to earn credits, while Vidalio AI earns advertising revenue.</p><button onclick="watchAd()">Watch Ad (Demo)</button></div>
+<div class="card"><div class="icon">👑</div><h3>Pro Revenue Pool</h3><div class="price" id="poolBal">Rs 0</div><p>A share of Pro subscription revenue is allocated to the creator pool.</p><button onclick="addPool()">Demo: Add 1 Pro User</button></div>
+<div class="card"><div class="icon">👛</div><h3>Creator Wallet</h3><div class="price" id="walletBal">Rs 0</div><p>Your revenue share will accumulate here.</p><p><b>Payout threshold: Rs 1,000</b><br><small>Once the threshold is reached, payouts can be made to a bank or mobile wallet (real payout system coming later).</small></p><button onclick="requestPayout()">Request Payout</button></div>
 </div>
-<div class="note" style="margin-top:16px">📌 <b>Sach note:</b> Sirf app use karne se paisa nahi banta. Paisa tab banta hai jab log <b>ads dekhen</b> ya <b>Pro subscription</b> lein. Phir revenue pool creators mein unke usage/views ke hisab se bantta hai. Ye abhi demo UI hai — real ads, payment aur payout approval ke baad lagenge. Kamai ki koi guarantee nahi.</div>
+<div class="note" style="margin-top:16px">📌 <b>Please note:</b> Using the app alone does not generate income. Revenue is generated when users <b>view advertisements</b> or purchase a <b>Pro subscription</b>. The revenue pool is then distributed among creators based on their usage and views. This is currently a demo interface — real advertising, payments, and payouts will be enabled after approval and integration. Earnings are not guaranteed.</div>
 </section>
 
 <section id="pricing"><h2>Pricing</h2><p class="sub">Demo checkout hai — abhi koi real payment nahi hoti. Stripe Phase 4 mein lagega.</p>
@@ -174,10 +174,10 @@ const rec=new SR();rec.lang='en-US';$('voiceStatus').textContent='Sun raha hoon.
 
 let credits=+localStorage.getItem('vidalio_credits')||20,pool=+localStorage.getItem('vidalio_pool')||0,wallet=+localStorage.getItem('vidalio_wallet')||0;
 function renderEarnings(){$('creditBal').textContent=credits;$('poolBal').textContent='Rs '+pool.toLocaleString();$('walletBal').textContent='Rs '+wallet.toLocaleString();localStorage.setItem('vidalio_credits',credits);localStorage.setItem('vidalio_pool',pool);localStorage.setItem('vidalio_wallet',wallet)}
-function useCredit(){if(credits<1)return toast('Credits khatam — ad dekho ya Pro lo');credits--;wallet+=2;renderEarnings();toast('1 credit use hua, wallet mein demo share add hua')}
-function watchAd(){toast('Demo ad chal raha hai... 📺');setTimeout(()=>{credits+=5;pool+=10;wallet+=3;renderEarnings();toast('Ad complete: +5 credits ✅')},1500)}
-function addPool(){pool+=700;wallet+=70;renderEarnings();toast('1 Pro user pool mein add ho gaya 👑')}
-function requestPayout(){if(wallet<1000)return toast('Payout ke liye Rs 1,000 chahiye, abhi Rs '+wallet+' hain');toast('Payout request demo mein submit ho gayi ✅')}
+function useCredit(){if(credits<1)return toast('No credits remaining — watch an ad or upgrade to Pro');credits--;wallet+=2;renderEarnings();toast('1 credit used; a demo revenue share was added to your wallet')}
+function watchAd(){toast('Playing demo ad... 📺');setTimeout(()=>{credits+=5;pool+=10;wallet+=3;renderEarnings();toast('Ad complete: +5 credits ✅')},1500)}
+function addPool(){pool+=700;wallet+=70;renderEarnings();toast('1 Pro user added to the revenue pool 👑')}
+function requestPayout(){if(wallet<1000)return toast('A minimum balance of Rs 1,000 is required for payout; your current balance is Rs '+wallet);toast('Demo payout request submitted ✅')}
 renderEarnings();
 loadAgents();loadPlans();refresh();
 </script></body></html>
