@@ -272,7 +272,7 @@ class Handler(SimpleHTTPRequestHandler):
                     return self.send_json({"ok": False, "error": "Unknown plan"}, 400)
                 with db() as conn:
                     conn.execute("UPDATE users SET plan=? WHERE id=?", (plan, user["id"]))
-                return self.send_json({"ok": True, "plan": plan, "note": "Demo only - koi real payment nahi hui"})
+                return self.send_json({"ok": True, "plan": plan, "note": "Demo only - no real payment was processed"})
 
             if path == "/api/voice/command":
                 user = self.require_user()
@@ -320,7 +320,7 @@ class Handler(SimpleHTTPRequestHandler):
                     (status, now(), m.group(1), user["id"]),
                 )
             if cur.rowcount == 0:
-                return self.send_json({"ok": False, "error": "Task nahi mila"}, 404)
+                return self.send_json({"ok": False, "error": "Task not found"}, 404)
             return self.send_json({"ok": True, "id": m.group(1), "status": status})
         except Exception as exc:
             return self.send_json({"ok": False, "error": str(exc)}, 500)
@@ -336,7 +336,7 @@ class Handler(SimpleHTTPRequestHandler):
         with db() as conn:
             cur = conn.execute("DELETE FROM tasks WHERE id=? AND user_id=?", (m.group(1), user["id"]))
         if cur.rowcount == 0:
-            return self.send_json({"ok": False, "error": "Task nahi mila"}, 404)
+            return self.send_json({"ok": False, "error": "Task not found"}, 404)
         return self.send_json({"ok": True, "deleted": m.group(1)})
 
 
