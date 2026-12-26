@@ -49,7 +49,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <button class="ghost" onclick="demoLogin()">Try Demo Account</button>
 </div>
 
-<section id="dashboard"><h2>Dashboard</h2><p class="sub">Login ke baad tumhare tasks aur stats yahan live update hote hain (local demo data).</p>
+<section id="dashboard"><h2>Dashboard</h2><p class="sub">After you log in, your tasks and statistics update here in real time (local demo data).</p>
 <div class="stats">
 <div class="card stat"><b id="stTotal">–</b><span>Total tasks</span></div>
 <div class="card stat"><b id="stQueued">–</b><span>Queued</span></div>
@@ -60,17 +60,17 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <div class="card" style="margin-top:16px"><h3>Weekly activity (demo chart)</h3><div class="bars" id="bars"></div><small style="color:var(--muted)">Mon — Sun</small></div>
 </section>
 
-<section id="agents"><h2>AI Agents</h2><p class="sub">Har agent ko task do — task queue mein save ho jayega.</p>
+<section id="agents"><h2>AI Agents</h2><p class="sub">Assign a task to any agent — it will be saved in the task queue.</p>
 <div class="grid" id="agentGrid"></div>
 <div class="card" style="margin-top:16px"><h3>➕ New Agent Task</h3>
 <label>Agent</label><select id="taskAgent"></select>
 <label>Task title</label><input id="taskTitle" placeholder="e.g. Make a Short: Hard Work vs Discipline">
 <label>Details</label><textarea id="taskDetails" rows="2" placeholder="Hook, style, caption, platform..."></textarea>
 <button onclick="createTask()">Queue Task</button></div>
-<div class="card" style="margin-top:16px"><h3>🗂️ My Tasks</h3><div id="taskList"><p style="color:var(--muted)">Login karo, tasks yahan ayenge.</p></div></div>
+<div class="card" style="margin-top:16px"><h3>🗂️ My Tasks</h3><div id="taskList"><p style="color:var(--muted)">Log in to view your tasks here.</p></div></div>
 </section>
 
-<section id="editor"><h2>AI Video Editor</h2><p class="sub">Video select karo, preview dekho, edit settings choose karo — render task queue ho jayega. Asli render engine Phase 2 mein FFmpeg se lagega.</p>
+<section id="editor"><h2>AI Video Editor</h2><p class="sub">Select a video, preview it, and choose your edit settings — the render task will be queued. The real FFmpeg render engine will be added in Phase 2.</p>
 <div class="two">
 <div class="card"><label>Video file</label><input type="file" id="videoFile" accept="video/*" onchange="previewVideo(event)">
 <video id="videoPreview" controls playsinline></video><p id="videoMeta" style="color:var(--muted)"></p></div>
@@ -84,17 +84,17 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <div style="height:14px"></div><button onclick="queueRender()">🎬 Queue Render</button>
 </div></div></section>
 
-<section id="scheduler"><h2>Social Scheduler</h2><p class="sub">YouTube / Instagram / Facebook / TikTok ke liye post queue karo. Real posting official API approval ke baad hogi — abhi demo queue hai, kuch post nahi hota.</p>
+<section id="scheduler"><h2>Social Scheduler</h2><p class="sub">Queue posts for YouTube, Instagram, Facebook, and TikTok. Real posting will be available after official API approval — this is currently a demo queue, and nothing is posted.</p>
 <div class="two">
 <div class="card">
 <label>Platform</label><select id="schedPlatform"><option>YouTube</option><option>Instagram</option><option>Facebook</option><option>TikTok</option></select>
 <label>Post title / caption</label><input id="schedTitle" placeholder="e.g. Day 9 - Comfort vs Discipline #shorts">
 <label>Date &amp; time</label><input type="datetime-local" id="schedWhen">
 <button onclick="queueSchedule()">📅 Schedule (Demo Queue)</button></div>
-<div class="card"><h3>Upcoming queue</h3><div id="schedList"><p style="color:var(--muted)">Login ke baad scheduled posts yahan dikhenge.</p></div></div>
+<div class="card"><h3>Upcoming queue</h3><div id="schedList"><p style="color:var(--muted)">Scheduled posts will appear here after you log in.</p></div></div>
 </div></section>
 
-<section id="voice"><h2>Voice Assistant</h2><p class="sub">Mic dabao aur bolo, ya neeche likh kar command do. Browser speech support ho to awaz sunega aur jawab bolega.</p>
+<section id="voice"><h2>Voice Assistant</h2><p class="sub">Tap the microphone and speak, or type a command below. If your browser supports speech recognition, Vidalio AI will listen and respond by voice.</p>
 <div class="card" style="text-align:center">
 <button class="mic" onclick="startVoice()">🎙️</button>
 <p id="voiceStatus" style="color:var(--muted)">Example: “Make a YouTube Short about discipline”</p>
@@ -114,10 +114,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <div class="note" style="margin-top:16px">📌 <b>Please note:</b> Using the app alone does not generate income. Revenue is generated when users <b>view advertisements</b> or purchase a <b>Pro subscription</b>. The revenue pool is then distributed among creators based on their usage and views. This is currently a demo interface — real advertising, payments, and payouts will be enabled after approval and integration. Earnings are not guaranteed.</div>
 </section>
 
-<section id="pricing"><h2>Pricing</h2><p class="sub">Demo checkout hai — abhi koi real payment nahi hoti. Stripe Phase 4 mein lagega.</p>
+<section id="pricing"><h2>Pricing</h2><p class="sub">This is a demo checkout — no real payment is processed yet. Stripe integration is planned for Phase 4.</p>
 <div class="grid" id="planGrid"></div></section>
 
-<section id="login"><h2>Login / Register</h2><p class="sub">Local demo auth — password hashed save hota hai. Demo: <b>demo@vidalio.ai / demo1234</b></p>
+<section id="login"><h2>Login / Register</h2><p class="sub">Local demo authentication — passwords are stored in hashed form. Demo: <b>demo@vidalio.ai / demo1234</b></p>
 <div class="two">
 <div class="card"><h3>Login</h3>
 <label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com">
@@ -129,7 +129,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <label>Password (min 6)</label><input id="regPass" type="password" placeholder="••••••••">
 <button onclick="register()">Register Free</button></div>
 </div>
-<div class="note" style="margin-top:16px">⚠️ Sach note: ye local MVP hai. Real YouTube/Meta/TikTok posting, real payments aur mobile apps ke liye official API approval, accounts aur tumhari approval chahiye hogi.</div>
+<div class="note" style="margin-top:16px">⚠️ Please note: this is a local MVP. Real YouTube, Meta, and TikTok posting, real payments, and mobile apps require official API approval, connected accounts, and your approval.</div>
 </section>
 </main>
 <footer>Vidalio AI MVP v0.2 — local demo • No real posting • No real payments</footer>
@@ -145,32 +145,32 @@ $('agentGrid').innerHTML=agents.map(a=>`<div class="card"><div class="icon">${a.
 $('taskAgent').innerHTML=agents.map(a=>`<option value="${a.id}">${a.name}</option>`).join('')}
 async function loadPlans(){let plans=[];try{plans=(await api('/api/plans')).plans}catch(e){}
 $('planGrid').innerHTML=plans.map(p=>`<div class="card"><h3>${p.name}</h3><div class="price">$${p.price}<small>/${p.period}</small></div><ul>${p.features.map(f=>`<li>${f}</li>`).join('')}</ul><button onclick="choosePlan('${p.id}')">Choose ${p.name}</button></div>`).join('')}
-async function choosePlan(plan){if(!token)return toast('Pehle login karo');try{await api('/api/subscribe',{method:'POST',body:JSON.stringify({plan})});toast('Plan set: '+plan+' (demo, payment nahi hui)');refresh()}catch(e){toast(e.message)}}
+async function choosePlan(plan){if(!token)return toast('Please log in first');try{await api('/api/subscribe',{method:'POST',body:JSON.stringify({plan})});toast('Plan set: '+plan+' (demo — no payment was processed)');refresh()}catch(e){toast(e.message)}}
 async function refresh(){$('bars').innerHTML=[35,55,40,70,62,90,78].map(h=>`<div class="bar" style="height:${h}%"></div>`).join('');if(!token){$('userPill').textContent='Guest';return}
 try{user=(await api('/api/me')).user;$('userPill').textContent=user.name+' • '+user.plan;$('authBtn').textContent='Logout';$('authBtn').onclick=logout;
 tasks=(await api('/api/tasks')).tasks;const s=(await api('/api/stats')).stats;
 $('stTotal').textContent=s.total||0;$('stQueued').textContent=s.queued||0;$('stScheduled').textContent=s.scheduled||0;$('stDone').textContent=s.done||0;$('stPlan').textContent=user.plan;renderTasks()}
 catch(e){token='';localStorage.removeItem('vidalio_token')}}
 function taskHtml(t){return `<div class="task"><div class="grow"><b>${esc(t.title)}</b><br><small>${t.agent} • ${t.type}${t.platform?' • '+t.platform:''}${t.scheduled_for?' • '+t.scheduled_for.replace('T',' '):''}</small>${t.details?`<br><small>${esc(t.details)}</small>`:''}</div><span class="badge ${t.status}">${t.status}</span>${t.status!=='done'?`<button class="small ghost" onclick="setStatus('${t.id}','done')">Done</button>`:''}<button class="small ghost" onclick="delTask('${t.id}')">✕</button></div>`}
-function renderTasks(){$('taskList').innerHTML=tasks.length?tasks.map(taskHtml).join(''):'<p style="color:var(--muted)">Abhi koi task nahi.</p>';
-const up=tasks.filter(t=>t.type==='schedule'||t.status==='scheduled');$('schedList').innerHTML=up.length?up.map(taskHtml).join(''):'<p style="color:var(--muted)">Queue khali hai.</p>'}
-async function createTask(){if(!token)return toast('Pehle login karo');try{await api('/api/tasks',{method:'POST',body:JSON.stringify({agent:$('taskAgent').value,title:$('taskTitle').value,details:$('taskDetails').value})});$('taskTitle').value='';$('taskDetails').value='';toast('Task queue ho gaya ✅');refresh()}catch(e){toast(e.message)}}
+function renderTasks(){$('taskList').innerHTML=tasks.length?tasks.map(taskHtml).join(''):'<p style="color:var(--muted)">No tasks yet.</p>';
+const up=tasks.filter(t=>t.type==='schedule'||t.status==='scheduled');$('schedList').innerHTML=up.length?up.map(taskHtml).join(''):'<p style="color:var(--muted)">The queue is empty.</p>'}
+async function createTask(){if(!token)return toast('Please log in first');try{await api('/api/tasks',{method:'POST',body:JSON.stringify({agent:$('taskAgent').value,title:$('taskTitle').value,details:$('taskDetails').value})});$('taskTitle').value='';$('taskDetails').value='';toast('Task queued successfully ✅');refresh()}catch(e){toast(e.message)}}
 async function setStatus(id,status){try{await api('/api/tasks/'+id,{method:'PATCH',body:JSON.stringify({status})});refresh()}catch(e){toast(e.message)}}
-async function delTask(id){try{await api('/api/tasks/'+id,{method:'DELETE'});toast('Task delete ho gaya');refresh()}catch(e){toast(e.message)}}
+async function delTask(id){try{await api('/api/tasks/'+id,{method:'DELETE'});toast('Task deleted');refresh()}catch(e){toast(e.message)}}
 function previewVideo(ev){const f=ev.target.files[0];if(!f)return;$('videoPreview').src=URL.createObjectURL(f);$('videoMeta').textContent=f.name+' • '+(f.size/1048576).toFixed(1)+' MB';if(!$('editTitle').value)$('editTitle').value=f.name.replace(/\.[^.]+$/,'')}
-async function queueRender(){if(!token)return toast('Pehle login karo');const details=[$('editFormat').value,$('editTemplate').value,$('editCaptions').checked?'captions':'',$('editVoice').checked?'voiceover':'',$('editMusic').checked?'music':''].filter(Boolean).join(' • ');
-try{await api('/api/tasks',{method:'POST',body:JSON.stringify({agent:'video',type:'render',title:$('editTitle').value||'Untitled video render',details})});toast('Render task queue ho gaya 🎬');refresh()}catch(e){toast(e.message)}}
-async function queueSchedule(){if(!token)return toast('Pehle login karo');if(!$('schedWhen').value)return toast('Date/time choose karo');
-try{await api('/api/tasks',{method:'POST',body:JSON.stringify({agent:'social',type:'schedule',platform:$('schedPlatform').value,title:$('schedTitle').value,scheduled_for:$('schedWhen').value})});toast('Demo queue mein schedule ho gaya 📅');refresh()}catch(e){toast(e.message)}}
+async function queueRender(){if(!token)return toast('Please log in first');const details=[$('editFormat').value,$('editTemplate').value,$('editCaptions').checked?'captions':'',$('editVoice').checked?'voiceover':'',$('editMusic').checked?'music':''].filter(Boolean).join(' • ');
+try{await api('/api/tasks',{method:'POST',body:JSON.stringify({agent:'video',type:'render',title:$('editTitle').value||'Untitled video render',details})});toast('Render task queued successfully 🎬');refresh()}catch(e){toast(e.message)}}
+async function queueSchedule(){if(!token)return toast('Please log in first');if(!$('schedWhen').value)return toast('Please choose a date and time');
+try{await api('/api/tasks',{method:'POST',body:JSON.stringify({agent:'social',type:'schedule',platform:$('schedPlatform').value,title:$('schedTitle').value,scheduled_for:$('schedWhen').value})});toast('Scheduled in the demo queue 📅');refresh()}catch(e){toast(e.message)}}
 async function login(){try{const r=await api('/api/auth/login',{method:'POST',body:JSON.stringify({email:$('loginEmail').value,password:$('loginPass').value})});token=r.token;localStorage.setItem('vidalio_token',token);toast('Welcome, '+r.user.name+' 👋');await refresh();document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})}catch(e){toast(e.message)}}
 function demoLogin(){$('loginEmail').value='demo@vidalio.ai';$('loginPass').value='demo1234';login()}
-async function register(){try{const r=await api('/api/auth/register',{method:'POST',body:JSON.stringify({name:$('regName').value,email:$('regEmail').value,password:$('regPass').value})});token=r.token;localStorage.setItem('vidalio_token',token);toast('Account ban gaya ✅');refresh()}catch(e){toast(e.message)}}
+async function register(){try{const r=await api('/api/auth/register',{method:'POST',body:JSON.stringify({name:$('regName').value,email:$('regEmail').value,password:$('regPass').value})});token=r.token;localStorage.setItem('vidalio_token',token);toast('Account created successfully ✅');refresh()}catch(e){toast(e.message)}}
 async function logout(){try{await api('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}token='';localStorage.removeItem('vidalio_token');location.reload()}
 function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}
-async function sendVoice(text){text=(text||'').trim();if(!text)return toast('Command likho ya bolo');if(!token)return toast('Pehle login karo');$('voiceStatus').textContent='Command: “'+text+'”';
+async function sendVoice(text){text=(text||'').trim();if(!text)return toast('Please type or speak a command');if(!token)return toast('Please log in first');$('voiceStatus').textContent='Command: “'+text+'”';
 try{const r=await api('/api/voice/command',{method:'POST',body:JSON.stringify({text})});$('voiceStatus').textContent=r.reply;speak(r.reply);toast(r.reply);refresh()}catch(e){toast(e.message)}}
-function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('voiceStatus').textContent='Is browser mein speech recognition nahi hai — neeche likh kar command do.';return}
-const rec=new SR();rec.lang='en-US';$('voiceStatus').textContent='Sun raha hoon... bolo 🎙️';rec.onresult=e=>sendVoice(e.results[0][0].transcript);rec.onerror=()=>{$('voiceStatus').textContent='Awaz samajh nahi ayi, dobara try karo ya likho.'};rec.start()}
+function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('voiceStatus').textContent='Speech recognition is not available in this browser — please type your command below.';return}
+const rec=new SR();rec.lang='en-US';$('voiceStatus').textContent='Listening... please speak 🎙️';rec.onresult=e=>sendVoice(e.results[0][0].transcript);rec.onerror=()=>{$('voiceStatus').textContent='I could not understand that. Please try again or type your command.'};rec.start()}
 
 let credits=+localStorage.getItem('vidalio_credits')||20,pool=+localStorage.getItem('vidalio_pool')||0,wallet=+localStorage.getItem('vidalio_wallet')||0;
 function renderEarnings(){$('creditBal').textContent=credits;$('poolBal').textContent='Rs '+pool.toLocaleString();$('walletBal').textContent='Rs '+wallet.toLocaleString();localStorage.setItem('vidalio_credits',credits);localStorage.setItem('vidalio_pool',pool);localStorage.setItem('vidalio_wallet',wallet)}
