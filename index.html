@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vidalio AI — AI Agents for Creators</title>
+<style>
+:root{--bg:#070816;--panel:#12122b;--panel2:#191938;--line:#2a2a55;--text:#f4f4ff;--muted:#a7a7cc;--violet:#7c3aed;--cyan:#06b6d4;--gold:#f5c542}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2b1065 0,transparent 60%),radial-gradient(700px 400px at 0 0,#083344 0,transparent 55%),var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:linear-gradient(90deg,var(--violet),var(--cyan));color:#fff}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}button.small{padding:7px 10px;font-size:13px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0b20;color:var(--text);margin:6px 0 12px}
+label{font-size:13px;color:var(--muted);font-weight:600}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(7,8,22,.88);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:14px 20px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:var(--gold)}
+.nav nav{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}.spacer{flex:1}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted)}
+main{max-width:1180px;margin:auto;padding:28px 20px 70px}
+.hero{text-align:center;padding:56px 10px 34px}.hero h1{font-size:clamp(38px,7vw,72px);margin:0;line-height:1.02}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:18px;max-width:720px;margin:18px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin:8px 0}.card p{color:var(--muted);line-height:1.5}.icon{font-size:32px}
+section{margin-top:54px}h2{font-size:30px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.stat b{font-size:34px;display:block}.stat span{color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:14px}.bar{flex:1;background:linear-gradient(180deg,var(--cyan),var(--violet));border-radius:8px 8px 0 0;min-height:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+.task{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#0d0d24}
+.task .grow{flex:1}.task small{color:var(--muted)}
+.badge{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:#26265a}.badge.done{background:#14532d}.badge.scheduled{background:#713f12}.badge.queued{background:#1e3a8a}
+.price{font-size:42px;font-weight:900}.price small{font-size:15px;color:var(--muted)}ul{color:var(--muted);line-height:1.9;padding-left:18px}
+video{width:100%;max-height:420px;background:#000;border-radius:14px}.mic{width:92px;height:92px;border-radius:50%;font-size:38px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f2937;border:1px solid var(--line);padding:12px 18px;border-radius:12px;display:none;max-width:92vw;z-index:50}
+.note{border:1px dashed var(--gold);color:#fde68a;border-radius:14px;padding:14px;background:rgba(245,197,66,.06);line-height:1.5}
+footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:26px}
+</style></head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#top">VIDALIO <span>AI</span></a>
+<nav><a href="#dashboard">Dashboard</a><a href="#agents">Agents</a><a href="#editor">Video Editor</a><a href="#scheduler">Scheduler</a><a href="#voice">Voice</a><a href="#pricing">Pricing</a></nav>
+<div class="spacer"></div><span class="pill" id="userPill">Guest</span>
+<button class="ghost small" id="authBtn" onclick="document.getElementById('login').scrollIntoView({behavior:'smooth'})">Login</button>
+</div></header>
+<main id="top">
+<div class="hero">
+<div class="pill">🤖 AI Agents • 🎬 Video • ▶️ YouTube • 📱 Social • 🎙️ Voice</div>
+<h1>Your AI team for<br><em>videos, growth &amp; business</em></h1>
+<p>Vidalio AI agents plan, edit, caption and queue your content — you approve, agents do the desk work.</p>
+<button onclick="document.getElementById('login').scrollIntoView({behavior:'smooth'})">Start Free</button>
+<button class="ghost" onclick="demoLogin()">Try Demo Account</button>
+</div>
+
+<section id="dashboard"><h2>Dashboard</h2><p class="sub">Login ke baad tumhare tasks aur stats yahan live update hote hain (local demo data).</p>
+<div class="stats">
+<div class="card stat"><b id="stTotal">–</b><span>Total tasks</span></div>
+<div class="card stat"><b id="stQueued">–</b><span>Queued</span></div>
+<div class="card stat"><b id="stScheduled">–</b><span>Scheduled</span></div>
+<div class="card stat"><b id="stDone">–</b><span>Done</span></div>
+<div class="card stat"><b id="stPlan">Free</b><span>Current plan</span></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Weekly activity (demo chart)</h3><div class="bars" id="bars"></div><small style="color:var(--muted)">Mon — Sun</small></div>
+</section>
+
+<section id="agents"><h2>AI Agents</h2><p class="sub">Har agent ko task do — task queue mein save ho jayega.</p>
+<div class="grid" id="agentGrid"></div>
+<div class="card" style="margin-top:16px"><h3>➕ New Agent Task</h3>
+<label>Agent</label><select id="taskAgent"></select>
+<label>Task title</label><input id="taskTitle" placeholder="e.g. Make a Short: Hard Work vs Discipline">
+<label>Details</label><textarea id="taskDetails" rows="2" placeholder="Hook, style, caption, platform..."></textarea>
+<button onclick="createTask()">Queue Task</button></div>
+<div class="card" style="margin-top:16px"><h3>🗂️ My Tasks</h3><div id="taskList"><p style="color:var(--muted)">Login karo, tasks yahan ayenge.</p></div></div>
+</section>
+
+<section id="editor"><h2>AI Video Editor</h2><p class="sub">Video select karo, preview dekho, edit settings choose karo — render task queue ho jayega. Asli render engine Phase 2 mein FFmpeg se lagega.</p>
+<div class="two">
+<div class="card"><label>Video file</label><input type="file" id="videoFile" accept="video/*" onchange="previewVideo(event)">
+<video id="videoPreview" controls playsinline></video><p id="videoMeta" style="color:var(--muted)"></p></div>
+<div class="card">
+<label>Title / Hook</label><input id="editTitle" placeholder="e.g. DISCIPLINE WINS. Which one are you?">
+<label>Format</label><select id="editFormat"><option>1080x1920 Short / Reel</option><option>1080x1350 Facebook</option><option>1920x1080 YouTube Long</option><option>1080x1080 Square</option></select>
+<label>Template</label><select id="editTemplate"><option>Discipline Race</option><option>Yellow Man Motivation</option><option>Documentary Map</option><option>Cricket Comparison</option><option>Hands / Pipe Story</option></select>
+<label><input type="checkbox" id="editCaptions" checked style="width:auto"> Word-by-word captions</label><br>
+<label><input type="checkbox" id="editVoice" checked style="width:auto"> AI voiceover</label><br>
+<label><input type="checkbox" id="editMusic" checked style="width:auto"> Background music</label>
+<div style="height:14px"></div><button onclick="queueRender()">🎬 Queue Render</button>
+</div></div></section>
+
+<section id="scheduler"><h2>Social Scheduler</h2><p class="sub">YouTube / Instagram / Facebook / TikTok ke liye post queue karo. Real posting official API approval ke baad hogi — abhi demo queue hai, kuch post nahi hota.</p>
+<div class="two">
+<div class="card">
+<label>Platform</label><select id="schedPlatform"><option>YouTube</option><option>Instagram</option><option>Facebook</option><option>TikTok</option></select>
+<label>Post title / caption</label><input id="schedTitle" placeholder="e.g. Day 9 - Comfort vs Discipline #shorts">
+<label>Date &amp; time</label><input type="datetime-local" id="schedWhen">
+<button onclick="queueSchedule()">📅 Schedule (Demo Queue)</button></div>
+<div class="card"><h3>Upcoming queue</h3><div id="schedList"><p style="color:var(--muted)">Login ke baad scheduled posts yahan dikhenge.</p></div></div>
+</div></section>
+
+<section id="voice"><h2>Voice Assistant</h2><p class="sub">Mic dabao aur bolo, ya neeche likh kar command do. Browser speech support ho to awaz sunega aur jawab bolega.</p>
+<div class="card" style="text-align:center">
+<button class="mic" onclick="startVoice()">🎙️</button>
+<p id="voiceStatus" style="color:var(--muted)">Example: “Make a YouTube Short about discipline”</p>
+<div style="display:flex;gap:10px;max-width:640px;margin:auto">
+<input id="voiceText" placeholder="Type a command..." style="margin:0">
+<button onclick="sendVoice(document.getElementById('voiceText').value)">Send</button>
+</div></div></section>
+
+<section id="pricing"><h2>Pricing</h2><p class="sub">Demo checkout hai — abhi koi real payment nahi hoti. Stripe Phase 4 mein lagega.</p>
+<div class="grid" id="planGrid"></div></section>
+
+<section id="login"><h2>Login / Register</h2><p class="sub">Local demo auth — password hashed save hota hai. Demo: <b>demo@vidalio.ai / demo1234</b></p>
+<div class="two">
+<div class="card"><h3>Login</h3>
+<label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com">
+<label>Password</label><input id="loginPass" type="password" placeholder="••••••••">
+<button onclick="login()">Login</button></div>
+<div class="card"><h3>Create account</h3>
+<label>Name</label><input id="regName" placeholder="Your name">
+<label>Email</label><input id="regEmail" type="email" placeholder="you@example.com">
+<label>Password (min 6)</label><input id="regPass" type="password" placeholder="••••••••">
+<button onclick="register()">Register Free</button></div>
+</div>
+<div class="note" style="margin-top:16px">⚠️ Sach note: ye local MVP hai. Real YouTube/Meta/TikTok posting, real payments aur mobile apps ke liye official API approval, accounts aur tumhari approval chahiye hogi.</div>
+</section>
+</main>
+<footer>Vidalio AI MVP v0.2 — local demo • No real posting • No real payments</footer>
+<div class="toast" id="toast"></div>
+<script>
+let token=localStorage.getItem('vidalio_token')||'';let user=null,tasks=[];
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3400)}
+async function api(path,opts={}){const r=await fetch(path,{headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...opts});const d=await r.json().catch(()=>({ok:false,error:'Server error'}));if(!r.ok)throw new Error(d.error||'Request failed');return d}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadAgents(){let agents=[{id:'video',name:'Video Agent',icon:'🎬',task:'Edit/create videos',status:'ready'}];try{agents=(await api('/api/agents')).agents}catch(e){}
+$('agentGrid').innerHTML=agents.map(a=>`<div class="card"><div class="icon">${a.icon}</div><h3>${a.name}</h3><p>${a.task}</p><span class="badge">${a.status}</span></div>`).join('');
+$('taskAgent').innerHTML=agents.map(a=>`<option value="${a.id}">${a.name}</option>`).join('')}
+async function loadPlans(){let plans=[];try{plans=(await api('/api/plans')).plans}catch(e){}
+$('planGrid').innerHTML=plans.map(p=>`<div class="card"><h3>${p.name}</h3><div class="price">$${p.price}<small>/${p.period}</small></div><ul>${p.features.map(f=>`<li>${f}</li>`).join('')}</ul><button onclick="choosePlan('${p.id}')">Choose ${p.name}</button></div>`).join('')}
+async function choosePlan(plan){if(!token)return toast('Pehle login karo');try{await api('/api/subscribe',{method:'POST',body:JSON.stringify({plan})});toast('Plan set: '+plan+' (demo, payment nahi hui)');refresh()}catch(e){toast(e.message)}}
+async function refresh(){$('bars').innerHTML=[35,55,40,70,62,90,78].map(h=>`<div class="bar" style="height:${h}%"></div>`).join('');if(!token){$('userPill').textContent='Guest';return}
+try{user=(await api('/api/me')).user;$('userPill').textContent=user.name+' • '+user.plan;$('authBtn').textContent='Logout';$('authBtn').onclick=logout;
+tasks=(await api('/api/tasks')).tasks;const s=(await api('/api/stats')).stats;
+$('stTotal').textContent=s.total||0;$('stQueued').textContent=s.queued||0;$('stScheduled').textContent=s.scheduled||0;$('stDone').textContent=s.done||0;$('stPlan').textContent=user.plan;renderTasks()}
+catch(e){token='';localStorage.removeItem('vidalio_token')}}
+function taskHtml(t){return `<div class="task"><div class="grow"><b>${esc(t.title)}</b><br><small>${t.agent} • ${t.type}${t.platform?' • '+t.platform:''}${t.scheduled_for?' • '+t.scheduled_for.replace('T',' '):''}</small>${t.details?`<br><small>${esc(t.details)}</small>`:''}</div><span class="badge ${t.status}">${t.status}</span>${t.status!=='done'?`<button class="small ghost" onclick="setStatus('${t.id}','done')">Done</button>`:''}<button class="small ghost" onclick="delTask('${t.id}')">✕</button></div>`}
+function renderTasks(){$('taskList').innerHTML=tasks.length?tasks.map(taskHtml).join(''):'<p style="color:var(--muted)">Abhi koi task nahi.</p>';
+const up=tasks.filter(t=>t.type==='schedule'||t.status==='scheduled');$('schedList').innerHTML=up.length?up.map(taskHtml).join(''):'<p style="color:var(--muted)">Queue khali hai.</p>'}
+async function createTask(){if(!token)return toast('Pehle login karo');try{await api('/api/tasks',{method:'POST',body:JSON.stringify({agent:$('taskAgent').value,title:$('taskTitle').value,details:$('taskDetails').value})});$('taskTitle').value='';$('taskDetails').value='';toast('Task queue ho gaya ✅');refresh()}catch(e){toast(e.message)}}
+async function setStatus(id,status){try{await api('/api/tasks/'+id,{method:'PATCH',body:JSON.stringify({status})});refresh()}catch(e){toast(e.message)}}
+async function delTask(id){try{await api('/api/tasks/'+id,{method:'DELETE'});toast('Task delete ho gaya');refresh()}catch(e){toast(e.message)}}
+function previewVideo(ev){const f=ev.target.files[0];if(!f)return;$('videoPreview').src=URL.createObjectURL(f);$('videoMeta').textContent=f.name+' • '+(f.size/1048576).toFixed(1)+' MB';if(!$('editTitle').value)$('editTitle').value=f.name.replace(/\.[^.]+$/,'')}
+async function queueRender(){if(!token)return toast('Pehle login karo');const details=[$('editFormat').value,$('editTemplate').value,$('editCaptions').checked?'captions':'',$('editVoice').checked?'voiceover':'',$('editMusic').checked?'music':''].filter(Boolean).join(' • ');
+try{await api('/api/tasks',{method:'POST',body:JSON.stringify({agent:'video',type:'render',title:$('editTitle').value||'Untitled video render',details})});toast('Render task queue ho gaya 🎬');refresh()}catch(e){toast(e.message)}}
+async function queueSchedule(){if(!token)return toast('Pehle login karo');if(!$('schedWhen').value)return toast('Date/time choose karo');
+try{await api('/api/tasks',{method:'POST',body:JSON.stringify({agent:'social',type:'schedule',platform:$('schedPlatform').value,title:$('schedTitle').value,scheduled_for:$('schedWhen').value})});toast('Demo queue mein schedule ho gaya 📅');refresh()}catch(e){toast(e.message)}}
+async function login(){try{const r=await api('/api/auth/login',{method:'POST',body:JSON.stringify({email:$('loginEmail').value,password:$('loginPass').value})});token=r.token;localStorage.setItem('vidalio_token',token);toast('Welcome, '+r.user.name+' 👋');await refresh();document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})}catch(e){toast(e.message)}}
+function demoLogin(){$('loginEmail').value='demo@vidalio.ai';$('loginPass').value='demo1234';login()}
+async function register(){try{const r=await api('/api/auth/register',{method:'POST',body:JSON.stringify({name:$('regName').value,email:$('regEmail').value,password:$('regPass').value})});token=r.token;localStorage.setItem('vidalio_token',token);toast('Account ban gaya ✅');refresh()}catch(e){toast(e.message)}}
+async function logout(){try{await api('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}token='';localStorage.removeItem('vidalio_token');location.reload()}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}
+async function sendVoice(text){text=(text||'').trim();if(!text)return toast('Command likho ya bolo');if(!token)return toast('Pehle login karo');$('voiceStatus').textContent='Command: “'+text+'”';
+try{const r=await api('/api/voice/command',{method:'POST',body:JSON.stringify({text})});$('voiceStatus').textContent=r.reply;speak(r.reply);toast(r.reply);refresh()}catch(e){toast(e.message)}}
+function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('voiceStatus').textContent='Is browser mein speech recognition nahi hai — neeche likh kar command do.';return}
+const rec=new SR();rec.lang='en-US';$('voiceStatus').textContent='Sun raha hoon... bolo 🎙️';rec.onresult=e=>sendVoice(e.results[0][0].transcript);rec.onerror=()=>{$('voiceStatus').textContent='Awaz samajh nahi ayi, dobara try karo ya likho.'};rec.start()}
+loadAgents();loadPlans();refresh();
+</script></body></html>
