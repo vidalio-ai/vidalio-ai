@@ -39,7 +39,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <body>
 <header><div class="nav">
 <a class="logo" href="#top">VIDALIO <span>AI</span></a>
-<nav><a href="#dashboard">Dashboard</a><a href="#agents">Agents</a><a href="#editor">Video Editor</a><a href="#scheduler">Scheduler</a><a href="#voice">Voice</a><a href="#earnings">Earnings</a><a href="#pricing">Pricing</a><a href="#admin">Admin</a></nav>
+<nav><a href="#dashboard">Dashboard</a><a href="#agents">Agents</a><a href="#editor">Video Editor</a><a href="#scheduler">Scheduler</a><a href="#voice">Voice</a><a href="#earnings">Earnings</a><a href="#pricing">Pricing</a><a href="#admin">Admin</a><a href="#privacy">Privacy</a></nav>
 <div class="spacer"></div><span class="pill" id="userPill">Guest</span>
 <button class="ghost small" id="authBtn" onclick="document.getElementById('login').scrollIntoView({behavior:'smooth'})">Login</button>
 </div></header>
@@ -148,6 +148,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <section id="pricing"><h2>Pricing</h2><p class="sub">This is a demo checkout — no real payment is processed yet. Stripe integration is planned for Phase 4.</p>
 <div class="grid" id="planGrid"></div></section>
 
+<section id="privacy"><h2>Privacy &amp; Safety 🛡️</h2><p class="sub">Vidalio AI is a safe, family-friendly platform for creators and businesses.</p>
+<div class="grid">
+<div class="card"><h3>🚫 Strictly Prohibited Content</h3><p>Nudity, undressing or “undress” edits, sexual content, content involving minors, and non-consensual imagery of any person are strictly banned on Vidalio AI. Do not upload, create, edit, request, or share such content.</p></div>
+<div class="card"><h3>⚠️ Enforcement</h3><p>Uploads that break these rules may be blocked or removed and may be reported to the relevant platform or authorities where required. Accounts that violate this policy may be suspended or permanently banned.</p></div>
+<div class="card"><h3>🔒 How We Use Data</h3><p>We use account details, uploaded media, and usage activity only to provide and improve Vidalio AI features, keep the service secure, prevent abuse, and process subscriptions or payouts when those services are live. We do not sell personal data.</p></div>
+<div class="card"><h3>🧑‍💻 Your Control</h3><p>You control the content you upload and the accounts you connect. You may request access to, correction of, or deletion of your personal data and uploaded content, subject to legal and security requirements. Disconnecting a social account stops future access to that account.</p></div>
+</div></section>
+
 <section id="login"><h2>Login / Register</h2><p class="sub">Local demo authentication — passwords are stored in hashed form. Demo: <b>demo@vidalio.ai / demo1234</b></p>
 <div class="two">
 <div class="card"><h3>Login</h3>
@@ -163,7 +171,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <div class="note" style="margin-top:16px">⚠️ Please note: this is a local MVP. Real YouTube, Meta, and TikTok posting, real payments, and mobile apps require official API approval, connected accounts, and your approval.</div>
 </section>
 </main>
-<footer>Vidalio AI MVP v0.2 — local demo • No real posting • No real payments</footer>
+<footer>Vidalio AI MVP v0.2 — local demo • No real posting • No real payments • <a href="#privacy">Privacy &amp; Safety</a></footer>
 <div class="toast" id="toast"></div>
 <script>
 let token=localStorage.getItem('vidalio_token')||'';let user=null,tasks=[];
